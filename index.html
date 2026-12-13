@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f7faf7">
+<meta name="description" content="Aulas práticas do curso Descomplica Celular. Aprenda a usar seu celular com mais tranquilidade.">
+<title>Descomplica Celular | Suas aulas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{--verde:#16834b;--verde-escuro:#11663a;--verde-suave:#eaf5ed;--tinta:#18231d;--suave:#5b685f;--linha:#dfe8e1;--pagina:#f7faf7;--foco:#b45309}
+  *{box-sizing:border-box}
+  html{font-size:18px}
+  body{margin:0;background:var(--pagina);color:var(--tinta);font-family:Inter,-apple-system,"Segoe UI",Arial,sans-serif;line-height:1.5;-webkit-font-smoothing:antialiased}
+  .topo{background:#fff;border-bottom:1px solid var(--linha);padding:14px max(20px,calc((100% - 1160px)/2));display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+  .marca{display:flex;align-items:center;gap:11px;font-size:1.05rem;letter-spacing:-.3px}
+  .marca b{font-weight:800}
+  .marca i{width:36px;height:36px;border-radius:11px;background:var(--verde);color:#fff;display:grid;place-items:center;font-style:normal;font-weight:800;font-size:1.1rem}
+  .prog{display:flex;align-items:center;gap:10px;font-size:.85rem;color:var(--suave)}
+  .barra{width:140px;height:10px;border-radius:6px;background:var(--verde-suave);overflow:hidden}
+  .barra span{display:block;height:100%;width:0;background:var(--verde);transition:width .3s}
+  main{display:grid;grid-template-columns:minmax(0,1fr) 350px;gap:28px;max-width:1160px;margin:0 auto;padding:28px 20px 40px}
+  .video{background:#0d1511;border-radius:16px;overflow:hidden;aspect-ratio:16/9;display:grid;place-items:center}
+  .video iframe,.video video{width:100%;height:100%;border:0}
+  .video p{color:#fff;text-align:center;padding:20px;margin:0}
+  .rotulo{color:var(--verde-escuro);font-weight:700;font-size:.8rem;margin:22px 0 2px}
+  h1{font-size:1.6rem;line-height:1.25;margin:0 0 6px;letter-spacing:-.6px}
+  .desc{color:var(--suave);margin:0 0 16px;max-width:60ch}
+  .acoes{display:flex;flex-wrap:wrap;gap:12px;margin-top:14px}
+  button{font:inherit;font-weight:700;border-radius:10px;padding:14px 22px;cursor:pointer;border:2px solid var(--verde-escuro);min-height:52px}
+  .primario{background:var(--verde-escuro);color:#fff}
+  .primario:hover{background:#0c4f2c}
+  .secundario{background:#fff;color:var(--verde-escuro)}
+  .secundario.feito{background:var(--verde-suave)}
+  button:focus-visible,a:focus-visible{outline:4px solid var(--foco);outline-offset:2px}
+  aside h2{font-size:1.1rem;margin:0 0 12px}
+  .item{display:flex;gap:12px;align-items:center;width:100%;text-align:left;background:#fff;color:var(--tinta);border:1.5px solid var(--linha);border-radius:14px;padding:12px 14px;margin-bottom:8px;font-weight:500;min-height:64px}
+  .item:hover{border-color:#b7d8c1}
+  .item.atual{border-color:var(--verde);background:var(--verde-suave);font-weight:700}
+  .num{flex:none;width:38px;height:38px;border-radius:11px;background:var(--verde-suave);color:var(--verde-escuro);display:grid;place-items:center;font-weight:800;font-size:.95rem}
+  .item.feita .num{background:var(--verde);color:#fff}
+  .ajuda{margin-top:22px;padding:18px;background:#fff;border:1.5px solid var(--linha);border-radius:14px}
+  .ajuda h3{margin:0 0 4px;font-size:1rem}
+  .ajuda p{margin:0 0 12px;color:var(--suave);font-size:.9rem}
+  .ajuda a{display:inline-flex;align-items:center;min-height:48px;padding:10px 18px;border-radius:10px;background:var(--verde-escuro);color:#fff;font-weight:700;text-decoration:none}
+  footer{max-width:1160px;margin:0 auto;border-top:1px solid var(--linha);padding:22px 20px;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;color:var(--suave);font-size:.8rem}
+  @media(max-width:860px){main{grid-template-columns:1fr;padding:18px 14px 30px}.barra{width:100px}footer{flex-direction:column;text-align:center}}
+  @media(prefers-reduced-motion:reduce){.barra span{transition:none}}
+</style>
+</head>
+<body>
+<header class="topo">
+  <div class="marca"><i aria-hidden="true">D</i><span>Descomplica <b>Celular</b></span></div>
+  <div class="prog"><span id="txtProg"></span><div class="barra"><span id="barra"></span></div></div>
+</header>
+
+<main>
+  <section>
+    <div class="video" id="video"></div>
+    <div class="rotulo" id="rotulo"></div>
+    <h1 id="titulo"></h1>
+    <p class="desc" id="desc"></p>
+    <div class="acoes">
+      <button class="secundario" id="btnFeita" type="button"></button>
+      <button class="primario" id="btnProxima" type="button">Próxima aula</button>
+    </div>
+  </section>
+  <aside>
+    <h2>Suas aulas</h2>
+    <div id="lista"></div>
+    <div class="ajuda">
+      <h3>Precisa de ajuda?</h3>
+      <p>Se tiver alguma dúvida, entre em contato com nosso suporte.</p>
+      <a id="suporte" href="#" target="_blank" rel="noopener">Falar com o suporte</a>
+    </div>
+  </aside>
+</main>
+
+<footer><span>Descomplica Celular</span><span>Aprenda com calma. Um passo de cada vez.</span></footer>
+
+<script>
+/* ===== EDITE AQUI =====
+   Cole o link de cada vídeo no campo "url":
+   - YouTube (inclusive "não listado"): https://www.youtube.com/watch?v=ID ou https://youtu.be/ID
+   - MP4: link direto e público do arquivo
+   Deixe "" para mostrar "vídeo ainda não adicionado". */
+const supportUrl = ""; // ex.: https://wa.me/55DDDNUMERO
+const itens = [
+  { inicio:true, titulo:"Comece aqui — Boas-vindas", desc:"Uma mensagem especial para você. Assista ao vídeo de boas-vindas antes de começar suas aulas.", url:"" },
+  { titulo:"Como aumentar as letras do celular", url:"" },
+  { titulo:"Como encontrar as senhas salvas", url:"" },
+  { titulo:"Como mudar o toque do celular", url:"" },
+  { titulo:"Como criar figurinhas para o WhatsApp", url:"" },
+  { titulo:"Como personalizar o tema do WhatsApp", url:"" },
+  { titulo:"Como recuperar fotos da lixeira", url:"" },
+  { titulo:"Como ajustar o brilho e o tempo de tela", url:"" },
+  { titulo:"Como copiar, colar e cortar", url:"" },
+  { titulo:"Como ocultar aplicativos", url:"" },
+  { titulo:"Como colocar recados na tela de bloqueio", url:"" }
+];
+/* ===== FIM DA ÁREA DE EDIÇÃO ===== */
+
+const CHAVE = "descomplica-celular-progresso";
+const $ = id => document.getElementById(id);
+const total = itens.filter(i => !i.inicio).length;
+let feitas = [], atual = 0;
+try { feitas = JSON.parse(localStorage.getItem(CHAVE) || "[]"); } catch (e) {}
+const salvar = () => { try { localStorage.setItem(CHAVE, JSON.stringify(feitas)); } catch (e) {} };
+const numero = i => itens.slice(0, i + 1).filter(x => !x.inicio).length;
+
+function ytEmbed(url){
+  try{
+    const u = new URL(url); let id = "";
+    if (u.hostname.includes("youtu.be")) id = u.pathname.slice(1);
+    if (u.hostname.includes("youtube.com")){
+      id = u.searchParams.get("v") || u.pathname.split("/").filter(Boolean).pop();
+      if (u.pathname.includes("/embed/")) id = u.pathname.split("/embed/")[1];
+    }
+    return id ? "https://www.youtube-nocookie.com/embed/" + id + "?rel=0" : null;
+  }catch(e){ return null; }
+}
+
+function mostrar(url){
+  const box = $("video"); box.innerHTML = "";
+  const aviso = t => { box.innerHTML = "<p></p>"; box.firstChild.textContent = t; };
+  if (!url) return aviso("O vídeo desta aula ainda não foi adicionado.");
+  const yt = ytEmbed(url);
+  if (yt){
+    const f = document.createElement("iframe");
+    f.src = yt; f.title = "Vídeo da aula"; f.allowFullscreen = true;
+    f.allow = "accelerometer; encrypted-media; gyroscope; picture-in-picture; web-share";
+    box.appendChild(f);
+  } else if (/\.mp4($|\?)/i.test(url)){
+    const v = document.createElement("video");
+    v.src = url; v.controls = true; v.playsInline = true; v.preload = "metadata";
+    box.appendChild(v);
+  } else aviso("Este link não parece ser um vídeo compatível. Use um link do YouTube ou um arquivo MP4.");
+}
+
+function lista(){
+  const box = $("lista"); box.innerHTML = "";
+  itens.forEach((it, i) => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "item" + (i === atual ? " atual" : "") + (feitas.includes(i) ? " feita" : "");
+    b.innerHTML = '<span class="num"></span><span></span>';
+    b.firstChild.textContent = it.inicio ? "▶" : (feitas.includes(i) ? "✓" : numero(i));
+    b.lastChild.textContent = it.titulo;
+    b.onclick = () => abrir(i);
+    box.appendChild(b);
+  });
+}
+
+function progresso(){
+  const n = feitas.filter(i => !itens[i].inicio).length;
+  $("txtProg").textContent = n + " de " + total + " aulas concluídas";
+  $("barra").style.width = (n / total * 100) + "%";
+}
+
+function abrir(i){
+  atual = i;
+  const it = itens[i], f = feitas.includes(i);
+  $("rotulo").textContent = it.inicio ? "Comece por aqui" : "Aula " + numero(i) + " de " + total;
+  $("titulo").textContent = it.titulo;
+  $("desc").textContent = it.desc || "";
+  $("desc").style.display = it.desc ? "" : "none";
+  mostrar(it.url);
+  $("btnFeita").textContent = f ? "✓ Aula concluída" : "Marcar como concluída";
+  $("btnFeita").className = "secundario" + (f ? " feito" : "");
+  $("btnFeita").style.display = it.inicio ? "none" : "";
+  $("btnProxima").style.display = i < itens.length - 1 ? "" : "none";
+  lista(); progresso();
+}
+
+$("btnFeita").onclick = () => {
+  const k = feitas.indexOf(atual);
+  if (k >= 0) feitas.splice(k, 1); else feitas.push(atual);
+  salvar(); abrir(atual);
+};
+$("btnProxima").onclick = () => {
+  if (!itens[atual].inicio && !feitas.includes(atual)){ feitas.push(atual); salvar(); }
+  abrir(atual + 1);
+  window.scrollTo({ top: 0 });
+};
+
+const sup = $("suporte");
+if (supportUrl) sup.href = supportUrl;
+else sup.addEventListener("click", e => {
+  e.preventDefault();
+  alert("Adicione o link do WhatsApp no campo supportUrl do arquivo.");
+});
+
+abrir(0);
+</script>
+</body>
+</html>
